@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="/band/assets/band-connect-favicon.svg" type="image/svg+xml">
+<title>Negócios · Band Connect · Intelligence Hub</title>
+<!-- Área de Negócios da Band Connect no Intelligence Hub.
+     #plano      Business plan de 36 meses: variáveis, cenários e receita por linha.
+     #comissoes  Comissionamento: para onde vai cada real vendido, agência, time
+                 comercial, parceiros, plano de comissão do executivo e exemplo de venda.
+     #retorno    Retornos: fluxo acumulado, payback, ROI, VPL e TIR para VF + ClubBrain
+                 e para a Band (sobre a mídia que ela cede).
+     Um único modelo alimenta as três telas; as variáveis ficam salvas no navegador.
+     Todos os números são premissas ilustrativas para discussão, não proposta
+     comercial nem tabela aprovada. Comissão de agência de 20% é a referência
+     usual de mercado no Brasil (desconto-padrão); confirmar a política da Band. -->
+<style>
+.viz-root{color-scheme:dark;--surface-1:#121729;--surface-0:#090c18;--line:#222a44;--grid:#1c2340;--text-primary:#e8ebf5;--text-secondary:#8a93ae;--text-faint:#5f6886;
+  --series-1:#338ced;--series-2:#e76624;--series-3:#00a888;--series-4:#d28e05;--series-5:#e24d8b;--series-6:#9887ef;--neutral:#5f6886;--accent:#7c6cff}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--surface-0);color:var(--text-primary);font:14px/1.5 Inter,system-ui,sans-serif;padding:20px 24px 60px}
+button,input,select{font:inherit;color:inherit}button{cursor:pointer;border:0;background:none}
+h2{font-size:19px;letter-spacing:-.01em}h3{font-size:14px;margin-bottom:10px;display:flex;align-items:center;gap:8px}h3 .r{margin-left:auto;font-weight:500;color:var(--text-secondary);font-size:12px}
+.intro{padding:13px 16px;border-radius:14px;border:1px solid rgba(124,108,255,.35);background:linear-gradient(135deg,rgba(124,108,255,.12),var(--surface-1));color:#d5dbef;font-size:13.5px;margin-bottom:14px}.intro b{color:#fff}
+.grid{display:grid;gap:14px}.g2{grid-template-columns:1fr 1fr}.g3{grid-template-columns:repeat(3,1fr)}.g4{grid-template-columns:repeat(4,1fr)}.g5{grid-template-columns:repeat(5,1fr)}.side{grid-template-columns:330px minmax(0,1fr)}
+.card{background:var(--surface-1);border:1px solid var(--line);border-radius:16px;padding:16px 18px;min-width:0}
+.kpi small{color:var(--text-secondary);font-size:12px;display:block}.kpi b{display:block;font-size:23px;letter-spacing:-.01em;margin:2px 0;font-variant-numeric:tabular-nums}.kpi i{font-style:normal;font-size:12px;color:var(--text-secondary)}
+.kpi.hi{border-color:rgba(245,184,46,.45);background:linear-gradient(160deg,rgba(245,184,46,.08),var(--surface-1))}
+.scen{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px;align-items:center}.scen button{padding:8px 14px;border-radius:999px;border:1px solid var(--line);background:var(--surface-1);font-size:13px;color:var(--text-secondary)}.scen button.on{border-color:var(--accent);color:#fff;background:rgba(124,108,255,.22)}
+.scen .sp{flex:1}.scen .reset{font-size:12px;color:var(--text-secondary);text-decoration:underline}
+details.vars{border-top:1px solid var(--line);padding:8px 0}details.vars:first-of-type{border-top:0}details.vars summary{cursor:pointer;font-weight:700;font-size:13px;list-style:none;display:flex;align-items:center;gap:6px;padding:4px 0}details.vars summary:before{content:"▸";color:var(--text-secondary);font-size:11px}details.vars[open] summary:before{content:"▾"}
+.sl{display:grid;grid-template-columns:1fr auto;gap:2px 10px;align-items:center;margin:8px 0}.sl label{font-size:12.3px;color:var(--text-secondary);line-height:1.3}.sl b{font-size:12.8px;font-variant-numeric:tabular-nums;white-space:nowrap}.sl input{grid-column:1/-1;width:100%;accent-color:var(--accent)}
+.sl .h{grid-column:1/-1;font-size:11px;color:var(--text-faint);margin-top:-2px}
+.row{display:flex;align-items:center;gap:10px;padding:8px 0;border-top:1px solid var(--line);font-size:13px}.row:first-of-type{border-top:0}.row .t{flex:1;min-width:0}.row .t small{display:block;color:var(--text-secondary);font-size:11.5px}.row b{font-variant-numeric:tabular-nums}
+.sw{width:10px;height:10px;border-radius:3px;flex:none}
+table{width:100%;border-collapse:collapse;font-size:12.8px;font-variant-numeric:tabular-nums}th{text-align:right;color:var(--text-secondary);font-weight:600;font-size:11px;text-transform:uppercase;letter-spacing:.05em;padding:7px 8px;border-bottom:1px solid var(--line)}th:first-child,td:first-child{text-align:left}td{padding:8px;border-bottom:1px solid var(--line);text-align:right}tr.tot td{font-weight:700;border-top:1px solid #3a4470}tr.neg td{color:#ffb3bf}tr.sub td{color:var(--text-secondary)}
+.tw{overflow-x:auto}
+.legend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:12px;color:var(--text-secondary);margin:2px 0 8px}.legend span{display:inline-flex;align-items:center;gap:6px}
+.chart{position:relative}.chart svg{display:block;width:100%;height:auto;overflow:visible}
+.tip{position:absolute;pointer-events:none;background:#0b0f1f;border:1px solid #2f3a62;border-radius:10px;padding:8px 10px;font-size:12px;box-shadow:0 10px 30px -10px #000;opacity:0;transition:opacity .12s;min-width:170px;z-index:5;white-space:nowrap}.tip.on{opacity:1}.tip b{display:block;margin-bottom:4px;font-size:12.5px}.tip .ln{display:flex;align-items:center;gap:6px;justify-content:space-between;gap:14px}.tip .ln span{display:flex;align-items:center;gap:6px;color:var(--text-secondary)}
+.note{color:var(--text-faint);font-size:11.5px;margin-top:10px}
+.pill{padding:2px 9px;border-radius:999px;font-size:11px;font-weight:700;white-space:nowrap;background:rgba(255,255,255,.07);color:var(--text-secondary)}
+.tabs{display:flex;gap:4px;background:var(--surface-1);border:1px solid var(--line);border-radius:10px;padding:3px;width:fit-content;margin-bottom:10px}.tabs button{padding:6px 12px;border-radius:7px;font-size:12.5px;color:var(--text-secondary)}.tabs button.on{background:rgba(124,108,255,.25);color:#fff}
+.tiers{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:10px 0}.tiers div{border:1px solid var(--line);border-radius:10px;padding:8px;font-size:12px;color:var(--text-secondary)}.tiers div b{display:block;color:var(--text-primary);font-size:15px}.tiers div.on{border-color:var(--accent);background:rgba(124,108,255,.14)}
+@media(max-width:1100px){.side{grid-template-columns:1fr}.g5{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:900px){.g4{grid-template-columns:1fr 1fr}.g2,.g3{grid-template-columns:1fr}.g5{grid-template-columns:1fr 1fr}body{padding:14px 12px 50px}.tiers{grid-template-columns:1fr 1fr}}
+</style>
+</head>
+<body class="viz-root">
+<div id="root"></div>
+<script>
+(function(){
+const $ = s => document.querySelector(s);
+const esc = t => String(t ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const brl = n => (n < 0 ? '− ' : '') + 'R$ ' + Math.round(Math.abs(n)).toLocaleString('pt-BR');
+const kb = n => { const a = Math.abs(n), s = n < 0 ? '− ' : ''; return a >= 1e6 ? s + 'R$ ' + (a/1e6).toLocaleString('pt-BR',{minimumFractionDigits:1,maximumFractionDigits:2}) + ' mi' : a >= 1e3 ? s + 'R$ ' + Math.round(a/1e3).toLocaleString('pt-BR') + ' mil' : s + 'R$ ' + Math.round(a); };
+const pct = (n, d=0) => (n*100).toLocaleString('pt-BR',{maximumFractionDigits:d,minimumFractionDigits:d}) + '%';
+const num = n => Math.round(n).toLocaleString('pt-BR');
+const go = k => { try { const el = parent.document.querySelector(`.role-nav[data-band="${k}"], .band-only-nav.nav-item[data-band="${k}"]`); if (el && parent !== window) { el.click(); return; } } catch(e){} location.hash = k.split(':')[1]; };
+
+/* ================= VARIÁVEIS ================= */
+// [chave, rótulo, min, max, passo, formato, grupo, ajuda]
+const VARS = [
+  ['acessos','Acessos via QR por mês (Jogo Aberto maduro)',10000,150000,5000,'n','Audiência','Fãs que chegam pela chamada na TV'],
+  ['cadastro','Acessos que viram cadastro (Band ID)',0.1,0.7,0.05,'%','Audiência','Novos cadastros por mês'],
+  ['optin','Cadastros com opt-in comercial',0.1,0.8,0.05,'%','Audiência','Base que pode receber ofertas (LGPD)'],
+  ['churn','Perda mensal da base',0.01,0.1,0.01,'%','Audiência','Cadastros que deixam de interagir'],
+  ['ramp','Meses até cada programa amadurecer',2,12,1,'m','Audiência','Rampa de 35% a 100% do potencial'],
+  ['naming','Naming rights da ArenaBand (R$/mês)',0,150000,5000,'r','Preço e ocupação','Um patrocinador master'],
+  ['ativ','Ativações por programa por mês',2,20,1,'n','Preço e ocupação','Enquetes, desafios, quizzes patrocinados'],
+  ['ativP','Preço médio por ativação',5000,40000,1000,'r','Preço e ocupação',''],
+  ['ocup','Ocupação do inventário (vendido)',0.2,1,0.05,'%','Preço e ocupação','Parte das ativações que é vendida'],
+  ['interesse','Base com opt-in que vira lead por mês',0.02,0.2,0.01,'%','Performance',''],
+  ['cpl','Preço por lead qualificado (CPL)',10,80,5,'r','Performance',''],
+  ['licencas','Licenças de inteligência / Advertiser Cockpit',0,20,1,'n','Inteligência','R$ 10 mil por mês cada'],
+  ['estudos','Estudos de audiência por mês',0,6,1,'n','Inteligência','R$ 25 mil cada'],
+  ['gmv','Vendas no commerce por fã com opt-in (R$/mês)',0,10,0.5,'r2','Commerce e assinatura','Cupons, Experiências e loja'],
+  ['take','Comissão da Band Connect sobre as vendas',0.05,0.2,0.01,'%','Commerce e assinatura',''],
+  ['premium','Base que assina o Band Pass Premium',0,0.05,0.005,'%1','Commerce e assinatura','R$ 9,90 por mês'],
+  ['agShare','Parte da mídia vendida via agência',0,1,0.05,'%','Comissões','Naming e ativações'],
+  ['agCom','Comissão de agência (desconto-padrão)',0,0.2,0.01,'%','Comissões','Referência usual de mercado: 20%'],
+  ['sales','Comissão do time comercial',0,0.1,0.005,'%1','Comissões','Sobre patrocínio, performance e inteligência'],
+  ['origem','Vendas originadas por parceiros',0,0.6,0.05,'%','Comissões','Anunciantes trazidos por indicação'],
+  ['origemCom','Comissão de indicação',0,0.15,0.01,'%','Comissões',''],
+  ['trib','Tributos sobre a receita',0.05,0.25,0.005,'%1','Custos e tributos','Ilustrativo, depende do regime'],
+  ['recomp','Recompensas e prêmios (Minu)',0,0.15,0.01,'%','Custos e tributos','Sobre a receita bruta'],
+  ['gateway','Meios de pagamento',0,0.06,0.005,'%1','Custos e tributos','Sobre commerce e assinatura'],
+  ['infra','Plataforma e operação (R$/mês)',0,80000,5000,'r','Custos e tributos','Nuvem, suporte, moderação'],
+  ['bandSplit','Parte da Band no líquido',0.4,0.7,0.05,'%','Divisão e investimento','Proposta: 50/50'],
+  ['setup','Investimento inicial VF + ClubBrain',0,1500000,50000,'r','Divisão e investimento','Produto, integrações e lançamento'],
+  ['equipe','Equipe dedicada VF + ClubBrain (R$/mês)',0,200000,5000,'r','Divisão e investimento','Coordenador, produto, CS'],
+  ['midia','Valor da mídia cedida pela Band (R$/mês)',0,200000,5000,'r','Divisão e investimento','Tempo de tela e chamadas (custo de oportunidade)'],
+  ['tma','Taxa de desconto (ao ano)',0.08,0.3,0.01,'%','Divisão e investimento','Para o VPL']
+];
+const BASE = { acessos:50000, cadastro:0.4, optin:0.4, churn:0.03, ramp:6, naming:80000, ativ:8, ativP:15000, ocup:0.6, interesse:0.02, cpl:35, licencas:3, estudos:1, gmv:2, take:0.1, premium:0.01, agShare:0.7, agCom:0.2, sales:0.05, origem:0.3, origemCom:0.1, trib:0.145, recomp:0.06, gateway:0.035, infra:25000, bandSplit:0.5, setup:400000, equipe:80000, midia:40000, tma:0.15 };
+const SCEN = {
+  cons:{ n:'Conservador', d:'volumes 40% menores, rampa de 9 meses, ocupação 40%', f:v => Object.assign(v,{ acessos:v.acessos*0.6, ramp:9, ocup:0.4, interesse:v.interesse*0.7, licencas:Math.max(1,v.licencas-1) }) },
+  base:{ n:'Base', d:'premissas do business plan do Jogo Aberto', f:v => v },
+  agr:{ n:'Agressivo', d:'volumes 40% maiores, rampa de 4 meses, ocupação 80%', f:v => Object.assign(v,{ acessos:v.acessos*1.4, ramp:4, ocup:0.8, interesse:v.interesse*1.2, licencas:v.licencas+2 }) }
+};
+// Programas entram em fases; o peso é a audiência digital relativa ao Jogo Aberto.
+const PROGS = [ ['Jogo Aberto',1,1], ['Os Donos da Bola',4,0.6], ['Pré-Jogo + História Viva',7,0.7], ['MasterChef + Gincana das Torcidas',10,0.5] ];
+const LINES = [
+  ['naming','Naming rights','var(--series-1)'], ['patro','Patrocínio e ativações','var(--series-2)'], ['perf','Performance (leads)','var(--series-3)'],
+  ['intel','Inteligência e cockpit','var(--series-4)'], ['comm','Commerce','var(--series-5)'], ['prem','Assinatura Premium','var(--series-6)']
+];
+
+const KEY = 'band-business-v1';
+let S; try { S = JSON.parse(localStorage.getItem(KEY)) || {}; } catch(e){ S = {}; }
+S.v = Object.assign({}, BASE, S.v || {}); S.scen = S.scen || 'base';
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch(e){} };
+
+/* ================= MODELO ================= */
+function model(){
+  const v = SCEN[S.scen].f(Object.assign({}, S.v)), N = 36, M = [];
+  let base = 0;
+  for (let m = 1; m <= N; m++){
+    let acessos = 0, ativ = 0; const progs = [];
+    PROGS.forEach(([n, start, w]) => { if (m < start) return; const t = m - start, mat = Math.min(1, 0.35 + 0.65 * t / v.ramp); acessos += v.acessos * w * mat; ativ += v.ativ * mat; progs.push(n); });
+    const novos = acessos * v.cadastro; base = base * (1 - v.churn) + novos; const optin = base * v.optin;
+    const r = {
+      naming: v.naming * Math.min(1, 0.5 + 0.5 * (m - 1) / Math.max(1, v.ramp)),
+      patro: ativ * v.ocup * v.ativP,
+      perf: optin * v.interesse * v.cpl,
+      intel: Math.min(v.licencas, Math.ceil(v.licencas * m / Math.max(1, v.ramp))) * 10000 + v.estudos * 25000 * (m >= 3 ? 1 : 0),
+      comm: optin * v.gmv * v.take,
+      prem: base * v.premium * 9.9
+    };
+    const bruto = LINES.reduce((a, [k]) => a + r[k], 0), midiaV = r.naming + r.patro, vend = r.naming + r.patro + r.perf + r.intel;
+    const agencia = midiaV * v.agShare * v.agCom;
+    const trib = (bruto - agencia) * v.trib;
+    const vendas = vend * v.sales;
+    const indic = vend * v.origem * v.origemCom;
+    const recomp = bruto * v.recomp, gate = (r.comm / v.take + r.prem) * v.gateway, infra = v.infra;
+    const custos = recomp + gate + infra;
+    const liq = bruto - agencia - trib - vendas - indic - custos;
+    const band = liq * v.bandSplit, vf = liq - band;
+    M.push({ m, progs, acessos, novos, base, optin, r, bruto, agencia, trib, vendas, indic, recomp, gate, infra, custos, liq, band, vf,
+      vfCash: vf - v.equipe - (m === 1 ? v.setup : 0), bandCash: band - v.midia });
+  }
+  const sum = (k, a=1, b=N) => M.slice(a-1, b).reduce((s, x) => s + (typeof k === 'function' ? k(x) : x[k]), 0);
+  let cv = 0, cb = 0, pv = null, pb = null; M.forEach(x => { cv += x.vfCash; cb += x.bandCash; x.cumVf = cv; x.cumBand = cb; if (pv === null && cv >= 0 && x.m > 1) pv = x.m; if (pb === null && cb >= 0) pb = x.m; });
+  const rm = Math.pow(1 + v.tma, 1/12) - 1;
+  const npv = (flows, r) => flows.reduce((a, f, i) => a + f / Math.pow(1 + r, i + 1), 0);
+  const irr = flows => { let lo = -0.99, hi = 1; const f = r => npv(flows, r); if (f(lo) * f(hi) > 0) return null; for (let i = 0; i < 200; i++){ const mid = (lo + hi)/2; if (f(lo) * f(mid) <= 0) hi = mid; else lo = mid; } return Math.pow(1 + (lo+hi)/2, 12) - 1; };
+  const vfFlows = M.map(x => x.vfCash), invest = v.setup + v.equipe * N;
+  return { v, M, sum, N,
+    vf: { npv: npv(vfFlows, rm), irr: irr(vfFlows), payback: pv, roi: sum('vfCash') / Math.max(1, invest), invest, lucro: sum('vfCash') },
+    band: { payback: pb, roi: sum('band') / Math.max(1, v.midia * N), lucro: sum('bandCash'), midia: v.midia * N, mult: sum('band') / Math.max(1, v.midia * N) } };
+}
+
+/* ================= GRÁFICOS ================= */
+const tip = () => $('#tip');
+function showTip(e, html){ const t = tip(); if (!t) return; t.innerHTML = html; t.classList.add('on'); const box = t.parentElement.getBoundingClientRect(), w = t.offsetWidth; let x = e.clientX - box.left + 14; if (x + w > box.width) x = e.clientX - box.left - w - 14; t.style.left = Math.max(0, x) + 'px'; t.style.top = Math.max(0, e.clientY - box.top - 20) + 'px'; }
+const hideTip = () => tip() && tip().classList.remove('on');
+function ticks(max){ const p = Math.pow(10, Math.floor(Math.log10(max || 1))), s = [1,2,2.5,5,10].map(x => x*p).find(x => max / x <= 5) || p*10; const out = []; for (let t = 0; t <= max + 1e-9; t += s) out.push(t); if (out[out.length-1] < max) out.push(out[out.length-1] + s); return out; }
+function ticksSigned(min, max){ const span = max - min || 1, p = Math.pow(10, Math.floor(Math.log10(span))), s = [1,2,2.5,5,10].map(x => x*p).find(x => span / x <= 6) || p*10; const out = []; for (let t = Math.floor(min/s)*s; t <= max + 1e-9; t += s) out.push(t); if (out[out.length-1] < max) out.push(out[out.length-1] + s); return out; }
+
+function barsChart(md){
+  const W = 860, H = 300, L = 62, R = 10, T = 10, B = 30, iw = W-L-R, ih = H-T-B;
+  const tot = md.M.map(x => x.bruto), tk = ticks(Math.max(...tot)), ymax = tk[tk.length-1], bw = iw / md.N;
+  const y = val => T + ih - val / ymax * ih;
+  let g = tk.map(t => `<line x1="${L}" x2="${W-R}" y1="${y(t)}" y2="${y(t)}" stroke="var(--grid)" stroke-width="1"/><text x="${L-8}" y="${y(t)+4}" text-anchor="end" font-size="11" fill="var(--text-secondary)">${t ? kb(t).replace('R$ ','') : '0'}</text>`).join('');
+  md.M.forEach((x, i) => {
+    let acc = 0; const x0 = L + i*bw + 1.5, w = Math.max(2, bw - 3);
+    LINES.forEach(([k,,c], li) => { const v = x.r[k]; if (v <= 0) return; const y1 = y(acc + v), y0 = y(acc); const h = Math.max(0, y0 - y1 - (acc > 0 ? 2 : 0)); const last = LINES.slice(li+1).every(([kk]) => x.r[kk] <= 0);
+      g += last ? `<path d="M${x0},${y0 - (acc>0?2:0)}V${y1+Math.min(4,h)}a4,4 0 0 1 4,-4H${x0+w-4}a4,4 0 0 1 4,4V${y0 - (acc>0?2:0)}Z" fill="${c}"/>` : `<rect x="${x0}" y="${y1}" width="${w}" height="${h}" fill="${c}"/>`; acc += v; });
+    if ((i+1) % 6 === 0 || i === 0) g += `<text x="${L + i*bw + bw/2}" y="${H-10}" text-anchor="middle" font-size="11" fill="var(--text-secondary)">${i===0?'mês 1':'mês '+(i+1)}</text>`;
+    g += `<rect class="hit" data-i="${i}" x="${L + i*bw}" y="${T}" width="${bw}" height="${ih}" fill="transparent"/>`;
+  });
+  [12,24].forEach(m => g += `<line x1="${L + m*bw}" x2="${L + m*bw}" y1="${T}" y2="${T+ih}" stroke="var(--text-faint)" stroke-dasharray="3 4"/><text x="${L + m*bw + 4}" y="${T+12}" font-size="11" fill="var(--text-faint)">ano ${m/12+1}</text>`);
+  return `<div class="legend">${LINES.map(([,n,c]) => `<span><i class="sw" style="background:${c}"></i>${n}</span>`).join('')}</div><div class="chart" id="cBars"><svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Receita bruta mensal por linha de negócio, 36 meses">${g}</svg><div class="tip" id="tip"></div></div>`;
+}
+function wireBars(md){ const c = $('#cBars'); if (!c) return; c.addEventListener('mousemove', e => { const h = e.target.closest('.hit'); if (!h) return hideTip(); const x = md.M[+h.dataset.i]; showTip(e, `<b>Mês ${x.m} · ${kb(x.bruto)}</b>${LINES.slice().reverse().map(([k,n,c]) => `<div class="ln"><span><i class="sw" style="background:${c}"></i>${n}</span>${kb(x.r[k])}</div>`).join('')}<div class="ln" style="margin-top:4px"><span>Programas no ar</span>${x.progs.length}</div>`); }); c.addEventListener('mouseleave', hideTip); }
+
+function lineChart(md){
+  const W = 860, H = 280, L = 70, R = 96, T = 12, B = 28, iw = W-L-R, ih = H-T-B;
+  const a = md.M.map(x => x.cumVf), b = md.M.map(x => x.cumBand), mn = Math.min(0, ...a, ...b), mx = Math.max(0, ...a, ...b), tk = ticksSigned(mn, mx);
+  const y0 = tk[0], y1 = tk[tk.length-1], y = v => T + ih - (v - y0) / (y1 - y0) * ih, x = i => L + i / (md.N-1) * iw;
+  let g = tk.map(t => `<line x1="${L}" x2="${L+iw}" y1="${y(t)}" y2="${y(t)}" stroke="${t===0?'var(--text-faint)':'var(--grid)'}" stroke-width="1"/><text x="${L-8}" y="${y(t)+4}" text-anchor="end" font-size="11" fill="var(--text-secondary)">${kb(t).replace('R$ ','')}</text>`).join('');
+  [0,11,23,35].forEach(i => g += `<text x="${x(i)}" y="${H-8}" text-anchor="middle" font-size="11" fill="var(--text-secondary)">mês ${i+1}</text>`);
+  const path = arr => arr.map((v,i) => (i?'L':'M') + x(i).toFixed(1) + ',' + y(v).toFixed(1)).join('');
+  [[a,'var(--series-1)','VF + ClubBrain'],[b,'var(--series-4)','Band']].forEach(([arr,c,n]) => { g += `<path d="${path(arr)}" fill="none" stroke="${c}" stroke-width="2" stroke-linejoin="round"/><circle cx="${x(md.N-1)}" cy="${y(arr[md.N-1])}" r="4" fill="${c}" stroke="var(--surface-1)" stroke-width="2"/><text x="${x(md.N-1)+8}" y="${y(arr[md.N-1])+4}" font-size="11.5" fill="var(--text-primary)">${n}</text>`; });
+  if (md.vf.payback) g += `<line x1="${x(md.vf.payback-1)}" x2="${x(md.vf.payback-1)}" y1="${T}" y2="${T+ih}" stroke="var(--series-1)" stroke-dasharray="3 4" opacity=".7"/><text x="${x(md.vf.payback-1)+4}" y="${T+12}" font-size="11" fill="var(--text-secondary)">payback VF + CB · mês ${md.vf.payback}</text>`;
+  g += `<line id="xh" x1="0" x2="0" y1="${T}" y2="${T+ih}" stroke="var(--text-secondary)" opacity="0"/><rect id="lhit" x="${L}" y="${T}" width="${iw}" height="${ih}" fill="transparent"/>`;
+  return `<div class="legend"><span><i class="sw" style="background:var(--series-1)"></i>VF + ClubBrain (após investimento e equipe)</span><span><i class="sw" style="background:var(--series-4)"></i>Band (após o valor da mídia cedida)</span></div><div class="chart" id="cLine" data-l="${L}" data-iw="${iw}" data-w="${W}"><svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Fluxo de caixa acumulado em 36 meses">${g}</svg><div class="tip" id="tip"></div></div>`;
+}
+function wireLine(md){ const c = $('#cLine'); if (!c) return; const svg = c.querySelector('svg'), L = +c.dataset.l, iw = +c.dataset.iw, W = +c.dataset.w;
+  c.addEventListener('mousemove', e => { if (e.target.id !== 'lhit') { hideTip(); svg.querySelector('#xh').setAttribute('opacity',0); return; } const r = svg.getBoundingClientRect(), vx = (e.clientX - r.left) / r.width * W, i = Math.max(0, Math.min(md.N-1, Math.round((vx - L) / iw * (md.N-1)))), x = md.M[i], px = L + i/(md.N-1)*iw;
+    const xh = svg.querySelector('#xh'); xh.setAttribute('x1', px); xh.setAttribute('x2', px); xh.setAttribute('opacity', .5);
+    showTip(e, `<b>Mês ${x.m}</b><div class="ln"><span><i class="sw" style="background:var(--series-1)"></i>VF + ClubBrain acumulado</span>${kb(x.cumVf)}</div><div class="ln"><span><i class="sw" style="background:var(--series-4)"></i>Band acumulado</span>${kb(x.cumBand)}</div><div class="ln"><span>Líquido distribuível no mês</span>${kb(x.liq)}</div>`); });
+  c.addEventListener('mouseleave', () => { hideTip(); svg.querySelector('#xh').setAttribute('opacity',0); }); }
+
+/* ================= TELAS ================= */
+const V = {};
+function scenBar(){ return `<div class="scen">${Object.entries(SCEN).map(([k,s]) => `<button class="${k===S.scen?'on':''}" data-scen="${k}" title="${esc(s.d)}">${s.n}</button>`).join('')}<span style="font-size:12px;color:var(--text-secondary)">${esc(SCEN[S.scen].d)}</span><span class="sp"></span><button class="reset" data-reset="1">Voltar às premissas base</button></div>`; }
+function varsPanel(groups){
+  const G = {}; (groups || [...new Set(VARS.map(x => x[6]))]).forEach(g => G[g] = VARS.filter(x => x[6] === g));
+  return `<div class="card" style="align-self:start"><h3>Variáveis <span class="r">arraste para simular</span></h3>${Object.entries(G).map(([g, xs], i) => `<details class="vars" ${i<2?'open':''}><summary>${g}</summary>${xs.map(([k,l,mn,mx,st,f,,h]) => `<div class="sl"><label for="v_${k}">${l}</label><b id="o_${k}">${fv(S.v[k], f)}</b><input id="v_${k}" type="range" min="${mn}" max="${mx}" step="${st}" value="${S.v[k]}" data-v="${k}" data-f="${f}">${h ? `<span class="h">${h}</span>` : ''}</div>`).join('')}</details>`).join('')}</div>`;
+}
+function fv(x, f){ return f === '%' ? pct(x) : f === '%1' ? pct(x,1) : f === 'r' ? brl(x) : f === 'r2' ? 'R$ ' + (+x).toLocaleString('pt-BR',{minimumFractionDigits:2}) : f === 'm' ? x + ' meses' : num(x); }
+
+V.plano = md => { const y = a => md.sum('bruto', a, a+11), l = a => md.sum('liq', a, a+11), m12 = md.M[11], m36 = md.M[35];
+  return `<div class="intro"><b>Business plan · Band Connect, 36 meses.</b> Começa no Jogo Aberto e entra um programa novo a cada trimestre (Donos da Bola no mês 4, Pré-Jogo e História Viva no mês 7, MasterChef e Gincana no mês 10). Mude as variáveis à esquerda ou troque o cenário: tudo se recalcula, inclusive Comissionamento e Retornos.</div>
+  ${scenBar()}
+  <div class="grid g4"><div class="card kpi"><small>Receita bruta · ano 1</small><b>${kb(y(1))}</b><i>mês 12: ${kb(m12.bruto)}</i></div><div class="card kpi"><small>Receita bruta · ano 3</small><b>${kb(y(25))}</b><i>mês 36: ${kb(m36.bruto)} · ${kb(m36.bruto*12)}/ano</i></div><div class="card kpi hi"><small>Band · 36 meses (${pct(md.v.bandSplit)} do líquido)</small><b>${kb(md.sum('band'))}</b><i>${kb(m36.band)} por mês no mês 36</i></div><div class="card kpi"><small>Base Band ID no mês 36</small><b>${num(m36.base)}</b><i>${num(m36.optin)} com opt-in comercial</i></div></div>
+  <div class="grid side" style="margin-top:14px">${varsPanel(['Audiência','Preço e ocupação','Performance','Inteligência','Commerce e assinatura'])}
+  <div style="display:grid;gap:14px;min-width:0"><div class="card"><h3>Receita bruta mensal por linha de negócio <span class="r">passe o mouse nas barras</span></h3>${barsChart(md)}</div>
+  <div class="card tw"><h3>Resumo anual</h3><table><tr><th>Linha</th><th>Ano 1</th><th>Ano 2</th><th>Ano 3</th><th>36 meses</th></tr>
+  ${LINES.map(([k,n,c]) => `<tr><td><span style="display:inline-flex;align-items:center;gap:7px"><i class="sw" style="background:${c}"></i>${n}</span></td>${[1,13,25].map(a => `<td>${kb(md.sum(x => x.r[k], a, a+11))}</td>`).join('')}<td>${kb(md.sum(x => x.r[k]))}</td></tr>`).join('')}
+  <tr class="tot"><td>Receita bruta</td>${[1,13,25].map(a => `<td>${kb(y(a))}</td>`).join('')}<td>${kb(md.sum('bruto'))}</td></tr>
+  <tr class="neg"><td>(−) Comissões, tributos e custos</td>${[1,13,25].map(a => `<td>${kb(l(a)-y(a))}</td>`).join('')}<td>${kb(md.sum('liq')-md.sum('bruto'))}</td></tr>
+  <tr class="tot"><td>Líquido distribuível</td>${[1,13,25].map(a => `<td>${kb(l(a))}</td>`).join('')}<td>${kb(md.sum('liq'))}</td></tr>
+  <tr><td>Band (${pct(md.v.bandSplit)})</td>${[1,13,25].map(a => `<td>${kb(md.sum('band',a,a+11))}</td>`).join('')}<td>${kb(md.sum('band'))}</td></tr>
+  <tr><td>VF + ClubBrain (${pct(1-md.v.bandSplit)})</td>${[1,13,25].map(a => `<td>${kb(md.sum('vf',a,a+11))}</td>`).join('')}<td>${kb(md.sum('vf'))}</td></tr></table>
+  <p class="note">Premissas ilustrativas para discussão com a Band, não proposta comercial. Margem do líquido sobre o bruto em 36 meses: ${pct(md.sum('liq')/Math.max(1,md.sum('bruto')))}.</p></div></div></div>`; };
+
+let comTab = 'total', meta = 600000, vendido = 660000;
+V.comissoes = md => { const B = md.sum('bruto'), items = [
+    ['Agências (desconto-padrão)', md.sum('agencia'), 'var(--series-2)', `${pct(md.v.agCom)} sobre ${pct(md.v.agShare)} da mídia (naming e ativações)`],
+    ['Tributos', md.sum('trib'), 'var(--neutral)', `${pct(md.v.trib,1)} sobre a receita após agência`],
+    ['Time comercial', md.sum('vendas'), 'var(--series-5)', `${pct(md.v.sales,1)} sobre patrocínio, performance e inteligência`],
+    ['Parceiros (indicação)', md.sum('indic'), 'var(--series-6)', `${pct(md.v.origemCom)} sobre ${pct(md.v.origem)} das vendas`],
+    ['Recompensas Minu', md.sum('recomp'), 'var(--series-3)', `${pct(md.v.recomp)} da receita volta ao fã em prêmios`],
+    ['Meios de pagamento e plataforma', md.sum('gate') + md.sum('infra'), 'var(--neutral)', `${pct(md.v.gateway,1)} sobre vendas + ${brl(md.v.infra)}/mês`]
+  ], band = md.sum('band'), vf = md.sum('vf');
+  // cascata
+  const SHORT = ['Agências','Tributos','Time comercial','Parceiros','Recompensas','Pagamentos e plataforma'];
+  const W = 860, H = 300, L = 10, R = 10, T = 16, Bm = 56, steps = [['Receita bruta', B, 'tot', 'var(--series-1)'], ...items.map((i, j) => [SHORT[j], -i[1], 'neg', i[2]]), ['Líquido distribuível', md.sum('liq'), 'tot', 'var(--text-secondary)'], ['Band', band, 'part', 'var(--series-4)'], ['VF + ClubBrain', vf, 'part', 'var(--series-1)']];
+  const iw = W-L-R, ih = H-T-Bm, bw = iw / steps.length, y = v => T + ih - v / B * ih; let acc = 0, g = '';
+  steps.forEach(([n, v, k, c], i) => { let top, bot; if (k === 'tot'){ top = y(v); bot = y(0); acc = v; } else if (k === 'neg'){ top = y(acc); bot = y(acc + v); acc += v; } else { top = y(v); bot = y(0); }
+    const x0 = L + i*bw + bw*0.18, w = bw*0.64, h = Math.max(1, bot - top);
+    g += `<rect x="${x0}" y="${top}" width="${w}" height="${h}" rx="${Math.min(4,h/2)}" fill="${c}" ${k==='neg'?'opacity=".9"':''}/><text x="${x0+w/2}" y="${top-5}" text-anchor="middle" font-size="11" fill="var(--text-primary)">${(k==='neg'?'−':'') + kb(Math.abs(v)).replace('R$ ','')}</text>`;
+    const words = n.split(' '); const l1 = words.slice(0, Math.ceil(words.length/2)).join(' '), l2 = words.slice(Math.ceil(words.length/2)).join(' ');
+    g += `<text x="${x0+w/2}" y="${H-Bm+16}" text-anchor="middle" font-size="10.5" fill="var(--text-secondary)">${esc(l1)}</text><text x="${x0+w/2}" y="${H-Bm+29}" text-anchor="middle" font-size="10.5" fill="var(--text-secondary)">${esc(l2)}</text>`;
+    g += `<rect class="hit" data-n="${esc(n)}" data-v="${v}" x="${L+i*bw}" y="${T}" width="${bw}" height="${ih}" fill="transparent"/>`; });
+  g += `<line x1="${L}" x2="${W-R}" y1="${y(0)}" y2="${y(0)}" stroke="var(--text-faint)"/>`;
+  // plano do executivo
+  const ating = vendido / meta, tiers = [[0,0.8,0],[0.8,1,0.03],[1,1.2,0.05],[1.2,9,0.08]], tier = tiers.find(t => ating >= t[0] && ating < t[1]);
+  const pago = tiers.reduce((a,[lo,hi,r]) => a + Math.max(0, Math.min(vendido, hi*meta) - lo*meta) * r * (ating >= 0.8 ? 1 : 0), 0);
+  // venda exemplo de R$ 100 mil
+  const ex = 100000, exAg = ex * md.v.agCom, exTr = (ex - exAg) * md.v.trib, exVen = ex * md.v.sales, exInd = ex * md.v.origemCom, exRec = ex * md.v.recomp, exLiq = ex - exAg - exTr - exVen - exInd - exRec;
+  return `<div class="intro"><b>Comissionamento · para onde vai cada real vendido.</b> Da receita bruta saem a comissão da agência, os tributos, a comissão do time comercial, a indicação de parceiros, as recompensas que voltam ao fã e os custos de operação. O que sobra é o <b>líquido distribuível</b>, dividido ${pct(md.v.bandSplit)} Band e ${pct(1-md.v.bandSplit)} VF + ClubBrain.</div>
+  ${scenBar()}
+  <div class="grid g5">${[['Band',band,'var(--series-4)'],['VF + ClubBrain',vf,'var(--series-1)'],['Agências',md.sum('agencia'),'var(--series-2)'],['Time comercial',md.sum('vendas'),'var(--series-5)'],['Parceiros (indicação)',md.sum('indic'),'var(--series-6)']].map(([n,v,c]) => `<div class="card kpi"><small style="display:flex;align-items:center;gap:6px"><i class="sw" style="background:${c}"></i>${n} · 36 meses</small><b>${kb(v)}</b><i>${pct(v/Math.max(1,B),1)} da receita bruta</i></div>`).join('')}</div>
+  <div class="grid side" style="margin-top:14px">${varsPanel(['Comissões','Custos e tributos','Divisão e investimento'])}
+  <div style="display:grid;gap:14px;min-width:0">
+  <div class="card"><h3>Cascata de 36 meses · da receita bruta à divisão <span class="r">${kb(B)} de receita bruta</span></h3><div class="chart" id="cWf"><svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Cascata da receita bruta até a divisão entre Band e VF + ClubBrain">${g}</svg><div class="tip" id="tip"></div></div>
+    <div class="tw" style="margin-top:8px"><table><tr><th>Quem recebe</th><th>Regra</th><th>36 meses</th><th>A cada R$ 100</th></tr>${items.map(([n,v,c,r]) => `<tr><td><span style="display:inline-flex;align-items:center;gap:7px"><i class="sw" style="background:${c}"></i>${n}</span></td><td style="text-align:left;color:var(--text-secondary)">${r}</td><td>${kb(v)}</td><td>R$ ${(v/B*100).toLocaleString('pt-BR',{maximumFractionDigits:1})}</td></tr>`).join('')}
+    <tr class="tot"><td>Band</td><td style="text-align:left;color:var(--text-secondary)">${pct(md.v.bandSplit)} do líquido distribuível</td><td>${kb(band)}</td><td>R$ ${(band/B*100).toLocaleString('pt-BR',{maximumFractionDigits:1})}</td></tr><tr class="tot"><td>VF + ClubBrain</td><td style="text-align:left;color:var(--text-secondary)">${pct(1-md.v.bandSplit)} do líquido distribuível</td><td>${kb(vf)}</td><td>R$ ${(vf/B*100).toLocaleString('pt-BR',{maximumFractionDigits:1})}</td></tr></table></div></div>
+  <div class="grid g2"><div class="card"><h3>Plano de comissão do executivo de vendas <span class="r">trimestral, com acelerador</span></h3>
+    <div class="sl"><label for="meta">Meta do trimestre</label><b>${brl(meta)}</b><input id="meta" type="range" min="200000" max="2000000" step="50000" value="${meta}"></div>
+    <div class="sl"><label for="vend">Vendido no trimestre</label><b>${brl(vendido)} · ${pct(ating)}</b><input id="vend" type="range" min="0" max="3000000" step="10000" value="${vendido}"></div>
+    <div class="tiers">${tiers.map(([lo,hi,r]) => `<div class="${tier===tiers.find(t=>t[0]===lo)?'on':''}"><b>${r ? pct(r) : '0%'}</b>${hi>8 ? 'acima de '+pct(lo) : pct(lo)+' a '+pct(hi)} da meta</div>`).join('')}</div>
+    <div class="row"><div class="t"><b>Comissão do trimestre</b><small>${ating < 0.8 ? 'abaixo de 80% da meta: sem comissão' : 'cada faixa paga a sua taxa sobre a parte que cai nela'}</small></div><b style="font-size:20px;color:#ffd76a">${brl(pago)}</b></div>
+    <div class="row"><div class="t">Taxa efetiva sobre o vendido</div><b>${pct(pago/Math.max(1,vendido),1)}</b></div>
+    <p class="note">Ilustrativo. A política de comissão é do time comercial da Band.</p></div>
+  <div class="card"><h3>Exemplo: uma venda de R$ 100 mil via agência</h3>${[['Valor da campanha',ex,0],['(−) Agência',-exAg,1],['(−) Tributos',-exTr,1],['(−) Time comercial',-exVen,1],['(−) Indicação (se veio de parceiro)',-exInd,1],['(−) Recompensas Minu',-exRec,1]].map(([n,v,neg]) => `<div class="row"><div class="t">${n}</div><b style="${neg?'color:#ffb3bf':''}">${brl(v)}</b></div>`).join('')}
+    <div class="row"><div class="t"><b>Sobra para dividir</b><small>antes dos custos fixos de plataforma</small></div><b>${brl(exLiq)}</b></div>
+    <div class="row"><div class="t">Band (${pct(md.v.bandSplit)})</div><b style="color:#ffd76a">${brl(exLiq*md.v.bandSplit)}</b></div>
+    <div class="row"><div class="t">VF + ClubBrain (${pct(1-md.v.bandSplit)})</div><b>${brl(exLiq*(1-md.v.bandSplit))}</b></div></div></div>
+  </div></div>`; };
+function wireWf(){ const c = $('#cWf'); if (!c) return; c.addEventListener('mousemove', e => { const h = e.target.closest('.hit'); if (!h) return hideTip(); showTip(e, `<b>${h.dataset.n}</b>${(+h.dataset.v<0?'−':'') + kb(Math.abs(+h.dataset.v))} em 36 meses`); }); c.addEventListener('mouseleave', hideTip); }
+
+V.retorno = md => { const vf = md.vf, b = md.band, sens = [['Acessos via QR',['acessos']],['Ocupação do inventário',['ocup']],['Preço por ativação',['ativP']],['Naming rights',['naming']],['CPL',['cpl']],['Equipe dedicada',['equipe']]].map(([n,ks]) => { const save0 = Object.assign({}, S.v); const r = [0.8,1.2].map(f => { ks.forEach(k => S.v[k] = save0[k]*f); const m = model(); S.v = Object.assign({}, save0); return m.vf.npv; }); return [n, r[0], r[1]]; }).sort((p, q) => Math.abs(q[2]-q[1]) - Math.abs(p[2]-p[1]));
+  const base = vf.npv, sMax = Math.max(...sens.flatMap(([,a,c]) => [Math.abs(a-base), Math.abs(c-base)]), 1);
+  return `<div class="intro"><b>Retornos · o que cada lado ganha.</b> Para a VF + ClubBrain, o retorno vem depois do investimento inicial e da equipe dedicada. Para a Band, o "investimento" é a mídia que ela cede (tempo de tela e chamadas), um custo de oportunidade: a Band não precisa colocar dinheiro.</div>
+  ${scenBar()}
+  <div class="grid g4"><div class="card kpi"><small>Payback VF + ClubBrain</small><b>${vf.payback ? 'mês ' + vf.payback : 'após 36 meses'}</b><i>investimento de ${kb(md.v.setup)} + ${kb(md.v.equipe)}/mês</i></div><div class="card kpi"><small>TIR VF + ClubBrain (ao ano)</small><b>${vf.irr === null ? 'n/d' : pct(vf.irr)}</b><i>VPL a ${pct(md.v.tma)}: ${kb(vf.npv)}</i></div><div class="card kpi"><small>ROI VF + ClubBrain · 36 meses</small><b>${pct(vf.roi)}</b><i>lucro de ${kb(vf.lucro)} sobre ${kb(vf.invest)}</i></div><div class="card kpi hi"><small>Band · retorno sobre a mídia cedida</small><b>${b.mult.toLocaleString('pt-BR',{maximumFractionDigits:1})}×</b><i>${kb(md.sum('band'))} recebidos por ${kb(b.midia)} em mídia</i></div></div>
+  <div class="grid side" style="margin-top:14px">${varsPanel(['Divisão e investimento','Preço e ocupação','Audiência'])}
+  <div style="display:grid;gap:14px;min-width:0"><div class="card"><h3>Fluxo de caixa acumulado <span class="r">passe o mouse no gráfico</span></h3>${lineChart(md)}</div>
+  <div class="grid g2"><div class="card"><h3>Sensibilidade do VPL (VF + ClubBrain) <span class="r">cada variável −20% / +20%</span></h3>${sens.map(([n,a,c]) => { const l = Math.min(a,c)-base, r = Math.max(a,c)-base; return `<div class="row"><div class="t" style="flex:0 0 150px">${n}</div><div style="flex:1;position:relative;height:16px"><div style="position:absolute;left:50%;top:-4px;bottom:-4px;width:1px;background:var(--text-faint)"></div><div title="${kb(a)} / ${kb(c)}" style="position:absolute;top:3px;height:10px;border-radius:3px;background:var(--series-1);left:${50 + l/sMax*50}%;width:${Math.max(1,(r-l)/sMax*50)}%"></div></div><small style="width:110px;text-align:right;color:var(--text-secondary)">${kb(r-l)} de variação</small></div>`; }).join('')}<p class="note">As variáveis do topo são as que mais mexem no resultado: são elas que a negociação e a operação precisam proteger.</p></div>
+  <div class="card"><h3>Resumo dos retornos</h3>${[['Receita bruta 36 meses',kb(md.sum('bruto'))],['Líquido distribuível',kb(md.sum('liq'))],['Band recebe',kb(md.sum('band'))],['Band, descontada a mídia cedida',kb(b.lucro)],['VF + ClubBrain recebe',kb(md.sum('vf'))],['VF + ClubBrain, após investimento e equipe',kb(vf.lucro)],['Ponto de equilíbrio mensal (VF + CB)', (() => { const x = md.M.find(x => x.vf >= md.v.equipe); return x ? 'mês ' + x.m : 'após 36 meses'; })()]].map(([a,c]) => `<div class="row"><div class="t">${a}</div><b>${c}</b></div>`).join('')}<p class="note">TIR e VPL sobre o fluxo mensal da VF + ClubBrain. Premissas ilustrativas.</p></div></div></div></div>`; };
+
+/* ================= RENDER ================= */
+const page = () => { const h = location.hash.slice(1); return V[h] ? h : 'plano'; };
+let MD = null;
+function render(){ MD = model(); const p = page(); const st = document.scrollingElement.scrollTop; $('#root').innerHTML = V[p](MD); document.scrollingElement.scrollTop = st; if (p === 'plano') wireBars(MD); if (p === 'retorno') wireLine(MD); if (p === 'comissoes') wireWf(); }
+document.addEventListener('click', e => { const t = e.target.closest('[data-scen],[data-reset],[data-go]'); if (!t) return; if (t.dataset.scen) { S.scen = t.dataset.scen; save(); render(); } else if (t.dataset.reset) { S.v = Object.assign({}, BASE); S.scen = 'base'; save(); render(); } else if (t.dataset.go) go(t.dataset.go); });
+document.addEventListener('input', e => { const k = e.target.dataset.v; if (k) { S.v[k] = +e.target.value; save(); const o = $('#o_' + k); if (o) o.textContent = fv(S.v[k], e.target.dataset.f); } if (e.target.id === 'meta') meta = +e.target.value; if (e.target.id === 'vend') vendido = +e.target.value; });
+document.addEventListener('change', e => { if (e.target.dataset.v || e.target.id === 'meta' || e.target.id === 'vend') { const open = [...document.querySelectorAll('details.vars')].map(d => d.open); render(); document.querySelectorAll('details.vars').forEach((d,i) => { if (open[i] !== undefined) d.open = open[i]; }); } });
+addEventListener('hashchange', render);
+// Contexto para o agente de IA do painel (lê esta função quando a tela está aberta).
+window.osContext = () => { const m = MD || model(); return { tela: 'Negócios · ' + page(), cenario: SCEN[S.scen].n, premissas: m.v, receita_bruta_36m: Math.round(m.sum('bruto')), receita_ano1: Math.round(m.sum('bruto',1,12)), receita_ano3: Math.round(m.sum('bruto',25,36)), liquido_36m: Math.round(m.sum('liq')), band_36m: Math.round(m.sum('band')), vf_clubbrain_36m: Math.round(m.sum('vf')), agencias_36m: Math.round(m.sum('agencia')), tributos_36m: Math.round(m.sum('trib')), time_comercial_36m: Math.round(m.sum('vendas')), parceiros_36m: Math.round(m.sum('indic')), payback_vf_mes: m.vf.payback, tir_vf_ano: m.vf.irr, vpl_vf: Math.round(m.vf.npv), roi_vf_36m: m.vf.roi, band_multiplo_sobre_midia: m.band.mult, aviso: 'premissas ilustrativas' }; };
+render();
+})();
+</script>
+</body>
+</html>
