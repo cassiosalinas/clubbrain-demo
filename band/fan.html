@@ -41,8 +41,9 @@ button,input{font:inherit;color:inherit}
 .tabbar button i{font-style:normal;font-size:20px;line-height:1;filter:grayscale(.5);opacity:.8}
 .tabbar button.on{color:var(--gold)}.tabbar button.on i{filter:none;opacity:1}
 /* login */
-.login{position:absolute;inset:0;z-index:25;display:flex;flex-direction:column;justify-content:flex-end;padding:0 26px 34px;background:linear-gradient(180deg,rgba(6,16,42,.1),var(--ink) 58%),radial-gradient(500px 380px at 50% 18%,rgba(0,140,68,.55),transparent 70%),radial-gradient(400px 300px at 80% 0%,rgba(255,203,3,.35),transparent 70%),var(--ink)}
-.login .logo{position:absolute;top:110px;left:0;right:0;text-align:center}
+.login{position:absolute;inset:0;z-index:25;display:flex;flex-direction:column;justify-content:flex-start;padding:56px 26px 30px;overflow-y:auto;background:linear-gradient(180deg,rgba(6,16,42,.1),var(--ink) 58%),radial-gradient(500px 380px at 50% 18%,rgba(0,140,68,.55),transparent 70%),radial-gradient(400px 300px at 80% 0%,rgba(255,203,3,.35),transparent 70%),var(--ink)}
+.login .logo{position:static;margin:auto 0 18px;text-align:center}
+@media (max-height:780px){.login .logo img{width:92px!important;border-radius:22px!important}.login .logo small{margin-top:8px!important}.login h2{font-size:22px}.login p{margin-bottom:10px}.login label{margin:6px 0 4px}.login input{padding:11px 13px}.login .go{margin-top:12px;padding:13px}}
 .login .logo img{width:150px;filter:drop-shadow(0 10px 30px rgba(0,0,0,.5))}
 .login .logo b{display:block;margin-top:14px;font:800 30px "Barlow Condensed",sans-serif;letter-spacing:.06em}.login .logo b span{color:var(--gold)}
 .login .logo small{color:var(--dim);font-size:13px}
@@ -71,7 +72,6 @@ button,input{font:inherit;color:inherit}
   .sb .clock,.sb .ic{display:none}
 
   .tabbar{padding-bottom:max(12px,env(safe-area-inset-bottom))}
-  .login .logo{top:70px}
 }
 @media (max-width:1000px) and (min-width:561px){.side{display:none}}
 </style>
