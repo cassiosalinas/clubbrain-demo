@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="/band/assets/band-connect-favicon.svg" type="image/svg+xml">
 <title>Band Connect · Virtual Fans + ClubBrain.ai</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -345,7 +346,7 @@ textarea.mem{width:100%;min-height:96px;background:#0c1530;border:1px solid #233
 
 <div id="telao" class="hide">
   <div class="top">
-    <div class="brand"><div class="mark">VF</div><div><b>BAND <span>CONNECT</span></b><small>Virtual Fans + ClubBrain.ai · demo conceitual</small></div></div>
+    <div class="brand"><div><img src="/band/assets/band-connect-logo.svg" alt="Band Connect" style="height:26px;display:block;margin-bottom:2px"><small>Virtual Fans + ClubBrain.ai · demo conceitual</small></div></div>
     <div class="tabs" id="tabs">
       <button class="tab on" data-v="live"><span class="dot"></span>Ao vivo</button>
       <button class="tab" data-v="intel">Inteligência</button>
@@ -761,7 +762,7 @@ function PhoneApp(root,key){
  function medal(id){if(fan.medals.includes(id))return;fan.medals.push(id);save();const m=MEDALS.find(x=>x[0]===id);setTimeout(()=>toast(`${m[1]} Medalha: ${m[2]}`),900);emit("medal",null,{label:m[2]});checkExplorer()}
  function checkExplorer(){const p=fan.played||{};if(p.arena&&p.craque&&p.chef&&!fan.medals.includes("explorador")){fan.xp+=150;medal("explorador")}}
  function played(prog){fan.played=fan.played||{};fan.played[prog]=true;save();checkExplorer()}
- function hd(){return`<div class="hd"><div class="mark" style="width:30px;height:30px;font-size:14px;border-radius:8px">VF</div><div class="lg">BAND <span>CONNECT</span></div>${fan?`<div class="xp">${fmt(fan.xp)} XP</div>`:""}</div>`}
+ function hd(){return`<div class="hd"><div class="lg"><img src="/band/assets/band-connect-logo.svg" alt="Band Connect" style="height:22px;vertical-align:middle"></div>${fan?`<div class="xp">${fmt(fan.xp)} XP</div>`:""}</div>`}
  function progDone(k){const d=D();if(k==="arena")return[d.pal,d.quiz,d.esc,d.var].filter(Boolean).length+"/4";if(k==="craque")return[d.ops,d.tor].filter(Boolean).length+"/2";return[d.star,d.caixa].filter(Boolean).length+"/2"}
  function mi(go,ic,b,s,done,st){return`<button class="mi ${done?"done":""}" data-go="${go}"><div class="ic">${ic}</div><div><b>${esc(b)}</b><small>${esc(s)}</small></div><div class="st">${done?"✓":esc(st)}</div></button>`}
  function rewardBtn(prog){const sp=spo(PROGS[prog].sponsor),got=fan.rw&&fan.rw[sp.id],can=fan.xp>=REWARD_AT;return`<button class="mi ${got?"done":(can?"":"lock")}" data-rw="${sp.id}"><div class="ic">🎁</div><div><b>${esc(sp.name)}</b><small>${can?esc(sp.reward):`desbloqueia com ${REWARD_AT} XP`}</small></div><div class="st">${got?"resgatada":(can?"abrir":"🔒")}</div></button>`}

@@ -9,6 +9,7 @@
      No computador aparece dentro de um celular; no celular ocupa a tela toda.
      Login de demonstração: fan / band. As abas carregam as páginas do fã
      (app Band Connect, Band Pass, História Viva, Experiências Band) em modo app. -->
+<link rel="icon" href="/band/assets/band-connect-favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Inter:wght@400;500;600;700;800&display=swap">
 <style>
 :root{--ink:#06102a;--ink2:#0b1a40;--card:#0f2150;--line:rgba(255,255,255,.12);--paper:#f2f5fc;--dim:#aab6d6;--gold:#f5b82e;--green:#008c44;--yellow:#ffcb03}
@@ -68,7 +69,7 @@ button,input{font:inherit;color:inherit}
   .island{display:none}
   .sb{height:auto;padding:max(10px,env(safe-area-inset-top)) 16px 8px}
   .sb .clock,.sb .ic{display:none}
-  .sb .sbbrand{display:flex!important}
+
   .tabbar{padding-bottom:max(12px,env(safe-area-inset-bottom))}
   .login .logo{top:70px}
 }
@@ -77,7 +78,7 @@ button,input{font:inherit;color:inherit}
 </head>
 <body>
 <section class="side">
-  <img src="/band/assets/band-logo.svg" alt="Band">
+  <img src="/band/assets/band-connect-logo.svg" alt="Band Connect" style="width:250px">
   <div class="ey">Site do Fã · Band Connect</div>
   <h1>A Band no <span>seu celular</span>.</h1>
   <p>Este é o acesso do torcedor, separado do Intelligence Hub da Band. O fã participa dos programas, joga, ganha XP e troca por recompensas, tudo pelo celular.</p>
@@ -93,14 +94,14 @@ button,input{font:inherit;color:inherit}
 <div class="phone">
   <div class="scr" id="scr">
     <div class="island"></div>
-    <div class="sb"><span class="clock" id="clk">9:41</span><span class="sbbrand" style="display:none;align-items:center;gap:8px"><img src="/band/assets/band-logo.svg" alt="" style="width:30px"><b style="font:800 15px 'Barlow Condensed',sans-serif;letter-spacing:.05em">BAND <span style="color:var(--gold)">CONNECT</span></b></span><span style="display:flex;gap:8px;align-items:center"><span class="ic">▂▄▆ 5G 🔋</span><button class="avbtn" id="av" title="Conta" style="display:none">☰</button></span></div>
+    <div class="sb"><span class="clock" id="clk">9:41</span><span class="sbbrand" style="display:none;align-items:center;gap:8px"><img src="/band/assets/band-connect-logo.svg" alt="Band Connect" style="height:24px"></span><span style="display:flex;gap:8px;align-items:center"><span class="ic">▂▄▆ 5G 🔋</span><button class="avbtn" id="av" title="Conta" style="display:none">☰</button></span></div>
     <div class="view" id="view"></div>
     <nav class="tabbar" id="tabs" style="display:none"></nav>
     <div class="menu" id="menu"><button data-m="arena">Abrir ArenaBand (Virtual Fans) ↗</button><button data-m="reset">Começar de novo (novo Band Pass)</button><button data-m="out">Sair</button></div>
     <div class="toast" id="toast"></div>
 
     <form class="login" id="login" autocomplete="off">
-      <div class="logo"><img src="/band/assets/band-logo.svg" alt="Band"><b>BAND <span>CONNECT</span></b><small>O jogo continua com você</small></div>
+      <div class="logo"><img src="/band/assets/band-connect-icon.svg" alt="Band Connect" style="width:132px;border-radius:30px"><small style="display:block;margin-top:14px">O jogo continua com você</small></div>
       <h2>Entrar</h2>
       <p>Assista, participe e ganhe recompensas com a Band.</p>
       <label for="fu">Usuário</label><input id="fu" autocapitalize="none" placeholder="fan">

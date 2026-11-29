@@ -14,7 +14,7 @@ if (isPhone) {
   return;
 }
 let mode = U.ls.get("bpx-mode") || "pres";
-$("#app").innerHTML = `<header class="top"><div class="tbrand"><div class="mk">VF</div><div><b>BAND <span>CONNECT</span></b><small>Demo funcional · Virtual Fans + ClubBrain.ai</small></div></div>
+$("#app").innerHTML = `<header class="top"><div class="tbrand"><div><img src="/band/assets/band-connect-logo.svg" alt="Band Connect" style="height:26px;display:block;margin-bottom:2px"><small>Demo funcional · Virtual Fans + ClubBrain.ai</small></div></div>
 <div class="modes">${[["pres", "Apresentação"], ["fan", "App do fã"], ["bo", "Backoffice"]].map(([k, l]) => `<button data-mode="${k}">${l}</button>`).join("")}</div><span class="sp"></span>
 <div class="seg" id="bots" title="Audiência simulada"><button data-l="0">Plateia: off</button><button data-l="1">baixa</button><button data-l="2">alta</button></div>
 <button class="hb" id="qrBtn">📱 Abrir no celular</button><button class="hb" id="rotBtn">Roteiro</button><button class="hb" id="rstBtn">Reiniciar</button></header>

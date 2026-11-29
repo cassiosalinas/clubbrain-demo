@@ -182,7 +182,7 @@ function nodeInfo(n) {
 
 /* ---------- shell ---------- */
 BO.mount = root => {
-  root.innerHTML = `<aside class="side"><div class="brand"><div class="mk">VF</div><div><b>BAND <span>CONNECT</span></b><small>Backoffice · ClubBrain.ai</small></div></div><nav id="bnav"></nav><div class="user"><div class="av">DE</div><div><b>Diretoria Executiva</b><small>Grupo Bandeirantes</small></div></div></aside>
+  root.innerHTML = `<aside class="side"><div class="brand"><div><img src="/band/assets/band-connect-logo.svg" alt="Band Connect" style="height:24px;display:block;margin-bottom:3px"><small>Backoffice · ClubBrain.ai</small></div></div><nav id="bnav"></nav><div class="user"><div class="av">DE</div><div><b>Diretoria Executiva</b><small>Grupo Bandeirantes</small></div></div></aside>
   <section class="bmain"><header class="bh"><div><h1 id="bt"></h1><p id="bs"></p></div><span class="sp"></span><span class="simtag"><i></i>Dados simulados · demo</span><button class="hb ai" id="aiOpen">💬 Band AI</button></header><div class="bc" id="bc"></div></section>`;
   const nav = () => { $("#bnav").innerHTML = NAV.map(([g, it]) => `<h6>${g}</h6>` + it.map(([id, ic, l]) => `<button data-p="${id}" class="${BO.page === id ? "on" : ""}"><span>${ic}</span>${l}</button>`).join("")).join(""); };
   BO.go = p => { if (!P[p]) return; BO.page = p; BO.sub = null; BO.payload = null; nav(); BO.render(); $("#bc").scrollTop = 0; };
