@@ -23,7 +23,7 @@
 
   const ROLE_INFO = {
     ceo: { agent: 'Agente do CEO', focus: 'estratégia, receita incremental, cardápio comercial, business plan, divisão 50/50 sobre o líquido e decisões da diretoria',
-      sug: ['Quanto a Band ganha por mês só com o Jogo Aberto?', 'Como fechar o Founding Partner de R$ 360 mil?', 'Quais 3 decisões destravam mais receita neste trimestre?', 'Resuma esta tela em 3 pontos para o conselho'] },
+      sug: ['Quanto a Band ganha em 36 meses e qual o payback?', 'Quais variáveis mais mexem no resultado?', 'Quais 3 decisões destravam mais receita neste trimestre?', 'Resuma esta tela em 3 pontos para o conselho'] },
     op: { agent: 'Agente de Operações', focus: 'programação no ar, participação ao vivo, moderação, grade e produção',
       sug: ['O que precisa de ação agora no ar?', 'Qual programa puxa mais participação hoje?', 'Como encaixar o QR sem atrapalhar o programa?', 'Resuma esta tela em 3 pontos para a produção'] },
     mkt: { agent: 'Agente de Marketing', focus: 'audiência, CDP, segmentos, jornadas, campanhas, cardápio comercial, propostas para anunciantes e ROI',

@@ -719,6 +719,19 @@ canvas{ max-width:100%; }
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 5-6"/></svg>
         Analytics ao vivo
       </div>
+      <div class="nav-group-label band-only-nav" data-mode="cockpit" style="display:none;">Band · Negócios</div>
+      <div class="nav-item band-only-nav" data-view="band" data-band="biz:plano" data-title="Business plan" data-sub="36 meses, cenários e variáveis: audiência, preço, ocupação, performance, inteligência e commerce" data-mode="cockpit" style="display:none;">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>
+        Business plan
+      </div>
+      <div class="nav-item band-only-nav" data-view="band" data-band="biz:comissoes" data-title="Comissionamento" data-sub="Para onde vai cada real vendido: agência, tributos, time comercial, parceiros, recompensas e a divisão 50/50" data-mode="cockpit" style="display:none;">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="7" cy="7" r="3"/><circle cx="17" cy="17" r="3"/><path d="M19 5L5 19"/></svg>
+        Comissionamento
+      </div>
+      <div class="nav-item band-only-nav" data-view="band" data-band="biz:retorno" data-title="Retornos" data-sub="Payback, TIR, VPL e ROI da VF + ClubBrain e o retorno da Band sobre a mídia cedida" data-mode="cockpit" style="display:none;">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 17l6-6 4 4 8-8M15 7h6v6"/></svg>
+        Retornos
+      </div>
       <div class="nav-group-label band-only-nav" data-mode="cockpit" style="display:none;">Band · Comercial</div>
       <div class="nav-item band-only-nav" data-view="band" data-band="com:cockpit" data-title="Revenue Cockpit" data-sub="Receita incremental, business plan do Jogo Aberto e divisão 50/50 sobre o líquido" data-mode="cockpit" style="display:none;">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
@@ -2596,6 +2609,7 @@ const BAND_APPS = { os:'/band/apps/os/?embed=1', pv:'/band/apps/playverse/?embed
 const BAND_SITE = { pass:'/band/pass', hv:'/band/historia-viva', loja:'/band/loja' };
 BAND_APPS.home = '/band/apps/home/';
 BAND_APPS.com = '/band/apps/commercial/';
+BAND_APPS.biz = '/band/apps/business/';
 // Experiência do fã criada pelo time Virtual Fans (substitui o antigo Site do Fã).
 const ARENABAND_URL = 'https://demo.virtualfans.com.br/band/interface/';
 BAND_APPS.arena = ARENABAND_URL;
@@ -2618,11 +2632,11 @@ const BAND_EXTRA_PAGES = {
 };
 const BAND_ROLES = {
   ceo:{ name:'Diretoria executiva', role:'CEO · Grupo Bandeirantes', av:'CEO', home:['Início do CEO','Receita, audiência, patrocínio e decisões da diretoria'],
-    groups:[['Visão executiva',['os:cockpit','com:cockpit','os:receita','os:inventario','os:governanca','pv:analytics']],['Comercial',['com:marketplace','com:jornada','com:oportunidades']]] },
+    groups:[['Visão executiva',['os:cockpit','com:cockpit','os:receita','os:inventario','os:governanca','pv:analytics']],['Negócios',['biz:plano','biz:comissoes','biz:retorno']],['Comercial',['com:marketplace','com:jornada','com:oportunidades']]] },
   op:{ name:'Operações', role:'Programação e produção', av:'OP', home:['Início de Operações','O que está no ar, o que vem a seguir e o que precisa de ação'],
     groups:[['No ar',['os:visao','os:central','os:aovivo','os:programas']],['Conteúdo e engajamento',['os:acervo','os:comunidades','os:gamif','pv:rewards']],['Experiência do fã',['arena:gestao','arena:arena','com:experiencias','pv:pres','hv:','p3:']]] },
   mkt:{ name:'Marketing', role:'CRM, audiência e campanhas', av:'MKT', home:['Início de Marketing','Base, consentimento, segmentos e jornadas prontos para ativar'],
-    groups:[['Audiência',['pv:cdp','pv:segments','os:comunidades','pv:analytics','com:bandid']],['Ativação',['pv:marketing','os:campanhas','os:automacao','os:beneficios','pv:rewards']],['Comercial & anunciantes',['com:marketplace','com:oportunidades','com:jornada','com:anunciante','os:inventario','os:receita']]] },
+    groups:[['Audiência',['pv:cdp','pv:segments','os:comunidades','pv:analytics','com:bandid']],['Ativação',['pv:marketing','os:campanhas','os:automacao','os:beneficios','pv:rewards']],['Comercial & anunciantes',['com:marketplace','com:oportunidades','com:jornada','com:anunciante','biz:comissoes','os:inventario','os:receita']]] },
   it:{ name:'Tecnologia', role:'TI · Integrações, dados e segurança', av:'TI', home:['Início de TI','Conectores, sincronização, modelo de dados e LGPD'],
     groups:[['Integrações',['pv:hub','com:roadmap','os:saude','pv:erp']],['Dados e governança',['pv:schema','pv:consent','com:bandid','pv:onto']],['Inteligência',['os:agentes','pv:analytics']]] }
 };
